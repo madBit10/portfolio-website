@@ -31,6 +31,29 @@ Terminal-dark React portfolio. One entry per concept learned: `concept → what 
 - `flex-col` = flip main axis to vertical → children stack top-to-bottom (and the two center classes swap which direction they act on).
 - Two ways to stack an h1+p: (1) `flex-col` on the parent, or (2) wrap them in an inner `<div>` and let the outer flex center the group.
 
+## Props (passing data INTO a component)
+- `<ProjectCard project={project} />` → passes data down. Inside: `function ProjectCard({ project })` destructures it out. One component renders many items with different data.
+- Data lives in plain JS files (`src/data/projects.js`, `skills.js`) exported as arrays/objects → keeps content separate from UI (edit content without touching JSX).
+
+## List rendering with .map()
+- `{projects.map((p) => <ProjectCard key={p.name} project={p} />)}` turns a data array into JSX elements.
+- **`key`** = a unique id per item so React can track which changed. Required on lists.
+- `{ }` in JSX = "run JavaScript here" — that's how map/variables get embedded.
+
+## State & refs (the core of React)
+- **useState** → a component's memory. `const [input, setInput] = useState("")`. Changing state via the setter triggers a re-render (UI auto-updates). The terminal uses it for the typed `input` and the `lines` scrollback.
+- Core React loop: **update state → React re-renders → UI reflects new state.** You never touch the DOM directly.
+- **Controlled input** → `<input value={input} onChange={e => setInput(e.target.value)} />`. React state is the single source of truth for the field.
+- **useRef** → a handle to a DOM node that does NOT trigger re-renders. Used for `inputRef` (auto-focus) and `bodyRef` (scroll the terminal body).
+- **Bug fixed:** `element.scrollIntoView()` scrolls the whole PAGE to reveal an element (made pressing Enter jump the page). Fix = scroll the container's OWN bar: `bodyRef.current.scrollTop = bodyRef.current.scrollHeight`.
+- Smooth anchor nav: `html { scroll-behavior: smooth; }` makes all `#id` links + `scrollIntoView({behavior:"smooth"})` glide.
+
+## Deployment (Vercel + git)
+- Code pushed to GitHub (`git push origin main`). Vercel imports the repo → auto-detects **Vite** preset (build `npm run build`, output `dist`).
+- **CI/CD:** every push to `main` auto-rebuilds + redeploys the live site. No manual deploy.
+- `.gitignore` excludes `node_modules/` and `dist/` (regenerated on build — never commit them).
+- 🚀 LIVE: https://portfolio-website-xi-six-76.vercel.app/
+
 ## Current state
-- Refactoring `App.jsx` into components. `Hero.jsx` = the terminal hero section (`<section>` with name + subtitle). `App` imports and renders `<Hero />`.
-- **Next:** add a Navbar on top; learn **props** (passing data into components); then Projects grid.
+- Full site live: Navbar · interactive Terminal hero · About · Projects grid · Skills · Contact.
+- **Next (optional):** Framer Motion animations (fade-in on scroll, terminal boot-up typing), mobile QA; later a FastAPI backend for a live ML-model demo.
