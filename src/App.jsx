@@ -1,11 +1,21 @@
+import Navbar from "./components/Navbar";
+import Terminal from "./components/Terminal";
+import About from "./components/About";
+import Projects from "./components/Projects";
+import Skills from "./components/Skills";
+import Contact from "./components/Contact";
+
 function App() {
+  return (
+    <div className="bg-neutral-950 text-neutral-200 font-mono">
+      <Navbar />
+      <Terminal />
+      <About />
+      <Projects />
+      <Skills />
+      <Contact />
+    </div>
+  );
+}
 
-    return (
-      <div className='min-h-screen bg-neutral-950 text-green-400 font-mono flex items-center justify-center'>
-        <h1 className='text-3xl'>vrushank_rawal portfolio</h1>
-        <p className='text-neutral-500 text-sm mt-2'>ML Engineer</p>
-      </div>
-    )
-  }
-
-  export default App
+export default App;
